@@ -1,10 +1,6 @@
 import { IsString } from "class-validator";
 import { ApiProperty } from "@nestjs/swagger";
 
-/**
- * Data Transfer Object for creating a new user.
- */
-
 export class CreateUserDto {
     @ApiProperty({
         description: 'The first name of the user',

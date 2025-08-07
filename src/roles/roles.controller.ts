@@ -10,9 +10,9 @@ import { RolesGuard } from 'src/auth/guards/roles/roles.guard';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 
 @ApiTags('roles')
-@Roles(RoleEnum.ADMIN)
-@UseGuards(RolesGuard)
-@UseGuards(JwtAuthGuard)
+// @Roles(RoleEnum.ADMIN)
+// @UseGuards(RolesGuard)
+// @UseGuards(JwtAuthGuard)
 @Controller('roles')
 export class RolesController {
   constructor(private readonly roleService: RolesService) { }

@@ -29,16 +29,6 @@ export class UsersController {
     return this.usersService.findAll();
   }
 
-  @ApiOperation({ summary: 'Get a user by ID' })
-  @ApiResponse({ status: 200, description: 'Return the user.' })
-  @ApiResponse({ status: 404, description: 'User not found.' })
-  @Roles(RoleEnum.ADMIN, RoleEnum.EDITOR)
-  @UseGuards(RolesGuard)
-  @UseGuards(JwtAuthGuard)
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.usersService.findOne(id);
-  }
 
   @ApiOperation({ summary: 'Assign a role to a user' })
   @ApiResponse({ status: 200, description: 'The role has been successfully assigned.' })
@@ -49,26 +39,5 @@ export class UsersController {
     return this.usersService.assignRole(userId, assignRoleDto.roleName);
   }
 
-  @ApiOperation({ summary: 'Update a user' })
-  @ApiResponse({ status: 200, description: 'The user has been successfully updated.' })
-  @ApiResponse({ status: 404, description: 'User not found.' })
-  @Roles(RoleEnum.ADMIN, RoleEnum.EDITOR)
-  @UseGuards(RolesGuard)
-  @UseGuards(JwtAuthGuard)
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
-    return this.usersService.updateUser(id, updateUserDto);
-  }
 
-  @ApiOperation({ summary: 'Delete a user' })
-  @ApiResponse({ status: 200, description: 'The user has been successfully deleted.' })
-  @ApiResponse({ status: 404, description: 'User not found.' })
-  @ApiBearerAuth()
-  @Roles(RoleEnum.ADMIN, RoleEnum.EDITOR)
-  @UseGuards(RolesGuard)
-  @UseGuards(JwtAuthGuard)
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.usersService.remove(id);
-  }
 }
