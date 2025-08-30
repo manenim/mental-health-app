@@ -29,7 +29,7 @@ export class UsersService {
 
     const hashedPassword = await bcrypt.hash(createUserDto.password, 10);
 
-    const defaultRole = await this.rolesService.findOneByRoleName(RoleEnum.USER);
+    const defaultRole = await this.rolesService.findOneByRoleName(RoleEnum.ADMIN);
 
     if(!defaultRole) {
       throw new BadRequestException('Default role not found');

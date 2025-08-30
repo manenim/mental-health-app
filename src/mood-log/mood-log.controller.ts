@@ -7,19 +7,22 @@ import { CurrentUser } from "src/auth/decorators/current-user.decorator";
 import { RoleEnum } from "src/auth/enums/role.enum";
 import { Role } from "src/roles/entities/role.entity";
 import { User } from "src/users/entities/user.entity";
+import { CreateMoodLogDto } from "./dto/create-mood-log.dto";
 
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('mood-logs')
 export class MoodLogController {
   constructor(private moodService: MoodLogService) {}
 
-  @Roles(RoleEnum.USER)
+  // @Roles(RoleEnum.USER)
   @Post()
   async create(
     @CurrentUser() user ,
-    @Body() dto: { mood: string; notes?: string },
+    @Body() dto: CreateMoodLogDto,
+     
   ) {
-    return this.moodService.createMoodLog(user.id, dto.mood, dto.notes);
+    return this.moodService.createMoodLog(user.id, dto.mood, dto.notes, dto.location, dto.activityDescription
+    );
   }
 
   @Roles(RoleEnum.USER)

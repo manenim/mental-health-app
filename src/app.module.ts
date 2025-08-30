@@ -9,6 +9,8 @@ import { RolesModule } from './roles/roles.module';
 import { PermissionsModule } from './permissions/permissions.module';
 import { MoodLogModule } from './mood-log/mood-log.module';
 import { SecurityModule } from './security/security.module';
+import { ConsentModule } from './consent/consent.module';
+import { AuditModule } from './audit/audit.module';
 // postgresql://mani:M2ogc94pfn5p4yLbNG0MCwanVuJCbxcd@dpg-cupepupu0jms73bm4asg-a.oregon-postgres.render.com/ermdb_1bp9
 @Module({
   imports: [
@@ -36,6 +38,8 @@ import { SecurityModule } from './security/security.module';
     PermissionsModule,
     MoodLogModule,
     SecurityModule,
+    ConsentModule,
+    AuditModule,
 
   ],
   controllers: [AppController],
